@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coraline</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <audio id="audio-fundo" src="fundo.mp3" loop></audio>
+
+  <div class="tela ativa" id="tela-capa">
+    <img src="tunel.gif" alt="Capa" class="full-bg">
+    <h1 id="titulo-jogo">Coraline</h1>
+    <button class="btn" id="btn-iniciar">Iniciar</button>
+  </div>
+
+  <div class="tela" id="tela-jogo">
+    <div id="hud">
+      <p id="info-fase"></p>
+      <p id="eyes-counter">👁️ 0 / 3</p>
+    </div>
+
+    <!-- sala 1 -->
+    <div class="sala" id="sala-1">
+      <h2>Crianças Fantasmas</h2>
+      <div id="cena-olhos" class="area-jogo"></div>
+    </div>
+
+    <!-- sala 2 -->
+    <div class="sala" id="sala-2">
+      <h2>Outro Pai</h2>
+      <p id="melodia-display">Observe a sequência...</p>
+      <div id="piano" class="area-jogo">
+        <button class="tecla white" data-note="DO">Dó</button>
+        <button class="tecla white" data-note="RE">Ré</button>
+        <button class="tecla white" data-note="MI">Mi</button>
+        <button class="tecla white" data-note="FA">Fá</button>
+        <button class="tecla white" data-note="SOL">Sol</button>
+        <button class="tecla white" data-note="LA">Lá</button>
+        <button class="tecla white" data-note="SI">Si</button>
+      </div>
+
+      <audio id="audio-DO" src="do.mp3"></audio>
+      <audio id="audio-RE" src="re.mp3"></audio>
+      <audio id="audio-MI" src="mi.mp3"></audio>
+      <audio id="audio-FA" src="fa.mp3"></audio>
+      <audio id="audio-SOL" src="sol.mp3"></audio>
+      <audio id="audio-LA" src="la.mp3"></audio>
+      <audio id="audio-SI" src="si.mp3"></audio>
+    </div>
+
+    <!-- sala 3 -->
+    <div class="sala" id="sala-3">
+      <h2>Miss Spink & Miss Forcible</h2>
+      <div id="grid-balas" class="area-jogo"></div>
+      <div id="vidas"></div>
+      <div id="reiniciar-sala3"></div>
+    </div>
+
+    <!-- sala 4 -->
+    <div class="sala" id="sala-4">
+      <h2>Circo dos Ratinhos</h2>
+      <p id="mice-info">Observe a sequência...</p>
+      <div class="mice-area">
+        <div class="mice" data-id="0">🐭</div>
+        <div class="mice" data-id="1">🐭</div>
+        <div class="mice" data-id="2">🐭</div>
+        <div class="mice" data-id="3">🐭</div>
+      </div>
+    </div>
+
+    <!-- sala 5 -->
+    <div class="sala" id="sala-5">
+      <h2>Outra Mãe</h2>
+      <div id="olhos-mae-area" class="area-jogo"></div>
+      <div id="outra-mae">🕷️</div>
+    </div>
+
+    <p id="fala-area"></p>
+    <button class="btn" id="btn-avancar" disabled>Avançar</button>
+  </div>
+
+  <!-- final -->
+  <div class="tela" id="tela-final">
+    <img src="tunel-final.gif" alt="Final" class="full-bg">
+    <h2 id="titulo-final">Você escapou!</h2>
+    <p id="final-olhos"></p>
+    <button class="btn" id="btn-reiniciar">Jogar Novamente</button>
+  </div>
+
+ <!-- final alternativo -->
+<div class="tela tela-final-alt" id="tela-final-alternativo">
+  <img src="tunel-final-alternativo.gif" alt="Final Alternativo" class="full-bg">
+  <h2 id="titulo-final-alt">Você ficou preso no outro mundo...</h2>
+  <button class="btn" id="btn-reiniciar-alt">Tentar Novamente</button>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

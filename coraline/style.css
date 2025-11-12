@@ -1,0 +1,277 @@
+@font-face {
+  font-family: 'Coraline\'s Cat';
+  src: url('coraline-s-cat/Coraline\'s Cat.ttf') format('truetype');
+}
+
+#titulo-jogo {
+  font-family: 'Coraline\'s Cat', sans-serif;
+  font-size: 4rem;
+  color: #ffccff;
+  text-shadow: 0 0 20px #a64ca6;
+}
+
+#titulo-final {
+  font-family: 'Coraline\'s Cat', sans-serif;
+  font-size: 3rem;
+  color: #ffccff;
+  text-shadow: 0 0 15px #a64ca6;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: black;
+  color: #e0d7ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h2 {
+  color: #ff9eef;
+  text-shadow: 0 0 10px #5d3dff;
+}
+
+.btn {
+  background: #ff269d;
+  border: none;
+  color: #fff;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff9eef;
+  transform: scale(1.05);
+}
+
+.tela {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.tela.ativa {
+  display: flex;
+}
+
+.sala {
+  display: none;
+}
+
+.sala.ativa-sala {
+  display: block;
+}
+
+.area-jogo {
+  width: 90%;
+  height: 300px;
+  border-radius: 15px;
+  margin: 10px auto;
+  position: relative;
+}
+
+.full-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* sala 1 */
+#cena-olhos .olho {
+  width: 60px;
+  height: 60px;
+  background: #ebdde3;
+  background: radial-gradient(circle,rgba(235, 221, 227, 1) 0%, rgba(35, 32, 36, 1) 8%, rgba(19, 7, 38, 1) 29%, rgba(213, 197, 201, 1) 36%, rgba(252, 242, 244, 1) 51%, rgba(247, 230, 230, 1) 100%);
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  box-shadow: 0 0 12px #ff9eef;
+}
+
+/* sala 2*/
+#piano {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 40px auto 10px;
+}
+
+.tecla {
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.1s;
+}
+
+.tecla.white {
+  width: 60px;
+  height: 180px;
+  background: #fff;
+  border: 2px solid #000;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.tecla.black {
+  width: 40px;
+  height: 110px;
+  background: #000;
+  position: relative;
+  margin-left: -20px;
+  margin-right: -20px;
+  z-index: 1;
+  border-radius: 4px;
+}
+
+.tecla.active, .tecla:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 0 #000;
+  filter: brightness(1.2);
+}
+
+/* sala 3*/
+.box-bala {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #ff9eef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  font-size: 24px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#grid-balas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 200px;
+  margin: auto;
+}
+
+/* sala 4 */
+.mice-area {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.mice {
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mice.pulse {
+  transform: scale(1.3);
+  text-shadow: 0 0 10px #ff9eef;
+}
+
+/* sala 5*/
+.olho-mae {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #46286c;
+  position: absolute;
+  cursor: pointer;
+  border: 3px solid #1a0f2b;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.olho-mae::before,
+.olho-mae::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    -15px -10px 0 0 #000,
+    15px -10px 0 0 #000,
+    -15px 10px 0 0 #000,
+    15px 10px 0 0 #000;
+}
+
+.olho-mae:hover {
+  background-color: #7964b9;
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+#outra-mae {
+  display: none;
+  font-size: 4rem;
+  margin-top: 20px;
+}
+
+#melodia-display {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+#titulo-jogo,
+#btn-iniciar {
+  position: relative;
+  z-index: 1;
+}
+
+#titulo-final,
+#final-olhos,
+#btn-reiniciar {
+  position: relative;
+  z-index: 1;
+}
+
+#temporizador {
+  font-size: 1.5rem;
+  color: #ff9eef;
+  margin-left: 10px;
+  font-weight: bold;
+  text-shadow: 0 0 8px #5d3dff;
+}
+
+#tela-final-alternativo h2 {
+  font-family: 'Coraline\'s Cat', sans-serif;
+  font-size: 2.5rem;
+  text-shadow: 0 0 15px #a64ca6;
+}
+
+#tela-final-alternativo h2,
+#tela-final-alternativo p,
+#tela-final-alternativo #outra-mae  {
+  position: relative;
+  z-index: 10;
+}
+
+#tela-final-alternativo .gif-final {
+  position: absolute;
+  z-index: 1;
+}
